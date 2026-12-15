@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "PopupGuard",
+  "version": "1.0.0",
+  "description": "A lightweight Manifest V3 browser extension that blocks intrusive ads, redirects, and unsolicited popups across everyday and sketchy websites.",
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
